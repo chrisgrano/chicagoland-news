@@ -1,0 +1,16 @@
+{
+  "name": "chicagoland-news",
+  "private": true,
+  "type": "module",
+  "description": "Collects free local news for the Chicago suburbs into news.json for the Sweet Home Chicagoland news page.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}
