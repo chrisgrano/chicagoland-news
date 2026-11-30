@@ -40,6 +40,12 @@ Business two days and Things to do one day. Visitors can switch to "Newest first
 **Link to one town's news:** the page reads filters from the URL, for example
 `/news#town=Naperville`, `/news#region=fox-valley` or `/news#topic=Schools`.
 
+**What runs the updates:** cron-job.org calls GitHub every 30 minutes to start the
+**Update news feed** workflow, using a GitHub token that can only run this repo's workflows.
+GitHub's own timer also runs it every 3 hours as a backup. If updates stop, check that the
+token hasn't expired (Settings, Developer settings, Fine-grained tokens on GitHub) and that the
+job is still enabled on cron-job.org.
+
 Pushing a change to `config/` re-runs the feed right away. You can also run it by hand from the
 repository's **Actions** tab (Update news feed, then **Run workflow**).
 

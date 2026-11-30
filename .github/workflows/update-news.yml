@@ -1,8 +1,10 @@
 name: Update news feed
 
 on:
+  # cron-job.org starts this every 30 minutes (workflow_dispatch). GitHub's own
+  # schedule often runs hours late, so it's only a backup.
   schedule:
-    - cron: '7,37 * * * *'   # about every 30 minutes
+    - cron: '17 */3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
