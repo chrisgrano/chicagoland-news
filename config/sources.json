@@ -1,43 +1,371 @@
 {
   "_note": "Free-to-read sources only (no paywalls or metered subscriptions). 'towns' pins every story from a feed to those towns. Feeds without 'towns' cover the whole metro, so a story is kept only when it names a suburb. Set \"enabled\": false to pause a source.",
   "sources": [
-    { "id": "wgn-tv", "name": "WGN-TV", "type": "TV", "home": "https://wgntv.com", "feed": "https://wgntv.com/feed/" },
-    { "id": "abc7", "name": "ABC7 Chicago", "type": "TV", "home": "https://abc7chicago.com", "feed": "https://abc7chicago.com/feed/" },
-    { "id": "nbc5", "name": "NBC Chicago", "type": "TV", "home": "https://www.nbcchicago.com", "feed": "https://www.nbcchicago.com/news/local/feed/" },
-    { "id": "cbs2", "name": "CBS Chicago", "type": "TV", "home": "https://www.cbsnews.com/chicago/", "feed": "https://www.cbsnews.com/chicago/latest/rss/main" },
-    { "id": "fox32", "name": "FOX 32 Chicago", "type": "TV", "home": "https://www.fox32chicago.com", "feed": "https://www.fox32chicago.com/rss/category/news" },
-    { "id": "wttw", "name": "WTTW News", "type": "TV", "home": "https://news.wttw.com", "feed": "https://news.wttw.com/rss.xml" },
-    { "id": "nctv17", "name": "NCTV17", "type": "TV", "home": "https://www.nctv17.org", "feed": "https://www.nctv17.org/feed/", "towns": ["Naperville"] },
-
-    { "id": "wgn-radio", "name": "WGN Radio", "type": "Radio", "home": "https://wgnradio.com", "feed": "https://wgnradio.com/feed/" },
-
-    { "id": "sun-times", "name": "Chicago Sun-Times", "type": "Newspaper", "home": "https://chicago.suntimes.com", "feed": "https://chicago.suntimes.com/rss/index.xml" },
-    { "id": "evanston-roundtable", "name": "Evanston RoundTable", "type": "Newspaper", "home": "https://evanstonroundtable.com", "feed": "https://evanstonroundtable.com/feed/", "towns": ["Evanston"] },
-    { "id": "record-north-shore", "name": "The Record North Shore", "type": "Newspaper", "home": "https://www.therecordnorthshore.org", "feed": "https://www.therecordnorthshore.org/feed/", "region": "north-shore" },
-    { "id": "wednesday-journal", "name": "Wednesday Journal", "type": "Newspaper", "home": "https://www.oakpark.com", "feed": "https://www.oakpark.com/feed/", "towns": ["Oak Park"] },
-    { "id": "forest-park-review", "name": "Forest Park Review", "type": "Newspaper", "home": "https://www.forestparkreview.com", "feed": "https://www.forestparkreview.com/feed/", "towns": ["Forest Park"] },
-    { "id": "rb-landmark", "name": "Riverside-Brookfield Landmark", "type": "Newspaper", "home": "https://www.rblandmark.com", "feed": "https://www.rblandmark.com/feed/", "towns": ["Riverside", "Brookfield", "North Riverside"] },
-    { "id": "journal-topics", "name": "Journal & Topics", "type": "Newspaper", "home": "https://www.journal-topics.com", "feed": "https://www.journal-topics.com/feed/", "region": "northwest" },
-    { "id": "chronicle-media", "name": "Chronicle Media", "type": "Newspaper", "home": "https://chronicleillinois.com", "feed": "https://chronicleillinois.com/feed/" },
-    { "id": "positively-naperville", "name": "Positively Naperville", "type": "Newspaper", "home": "https://www.positivelynaperville.com", "feed": "https://www.positivelynaperville.com/feed/", "towns": ["Naperville"] },
-    { "id": "lake-mchenry-scanner", "name": "Lake & McHenry County Scanner", "type": "Hyperlocal", "home": "https://www.lakemchenryscanner.com", "feed": "https://www.lakemchenryscanner.com/feed/" },
-
-    { "id": "patch", "name": "Patch", "type": "Hyperlocal", "home": "https://patch.com/illinois", "patch": {
-      "algonquin": ["Algonquin"], "arlingtonheights": ["Arlington Heights"], "aurora": ["Aurora"], "batavia": ["Batavia"],
-      "bolingbrook": ["Bolingbrook"], "buffalogrove": ["Buffalo Grove"], "burrridge": ["Burr Ridge"], "chicagoheights": ["Chicago Heights"],
-      "crystallake": ["Crystal Lake"], "deerfield": ["Deerfield"], "desplaines": ["Des Plaines"], "downersgrove": ["Downers Grove"],
-      "elgin": ["Elgin"], "elmhurst": ["Elmhurst"], "evanston": ["Evanston"], "evergreenpark": ["Evergreen Park"],
-      "forestpark": ["Forest Park"], "frankfort": ["Frankfort"], "geneva": ["Geneva"], "glenellyn": ["Glen Ellyn"],
-      "glenview": ["Glenview"], "grayslake": ["Grayslake"], "highlandpark": ["Highland Park"], "hinsdale": ["Hinsdale"],
-      "huntley": ["Huntley"], "joliet": ["Joliet"], "lagrange": ["La Grange"], "lakeforest": ["Lake Forest"],
-      "lakezurich": ["Lake Zurich"], "lemont": ["Lemont"], "libertyville": ["Libertyville"], "lisle": ["Lisle"],
-      "manhattan": ["Manhattan"], "mokena": ["Mokena"], "naperville": ["Naperville"], "newlenox": ["New Lenox"],
-      "niles": ["Niles"], "northbrook": ["Northbrook"], "oakforest": ["Oak Forest"], "oaklawn": ["Oak Lawn"],
-      "oakpark": ["Oak Park"], "orlandpark": ["Orland Park"], "oswego": ["Oswego"], "palatine": ["Palatine"],
-      "palos": ["Palos Heights", "Palos Park", "Palos Hills"], "parkridge": ["Park Ridge"], "plainfield": ["Plainfield"],
-      "romeoville": ["Romeoville"], "skokie": ["Skokie"], "tinleypark": ["Tinley Park"], "vernonhills": ["Vernon Hills"],
-      "westernsprings": ["Western Springs"], "wheaton": ["Wheaton"], "wilmette": ["Wilmette"], "winnetka": ["Winnetka"],
-      "woodridge": ["Woodridge"], "yorkville": ["Yorkville"]
-    } }
+    {
+      "id": "wgn-tv",
+      "name": "WGN-TV",
+      "type": "TV",
+      "home": "https://wgntv.com",
+      "feed": "https://wgntv.com/feed/"
+    },
+    {
+      "id": "abc7",
+      "name": "ABC7 Chicago",
+      "type": "TV",
+      "home": "https://abc7chicago.com",
+      "feed": "https://abc7chicago.com/feed/"
+    },
+    {
+      "id": "nbc5",
+      "name": "NBC Chicago",
+      "type": "TV",
+      "home": "https://www.nbcchicago.com",
+      "feed": "https://www.nbcchicago.com/news/local/feed/"
+    },
+    {
+      "id": "cbs2",
+      "name": "CBS Chicago",
+      "type": "TV",
+      "home": "https://www.cbsnews.com/chicago/",
+      "feed": "https://www.cbsnews.com/chicago/latest/rss/main"
+    },
+    {
+      "id": "fox32",
+      "name": "FOX 32 Chicago",
+      "type": "TV",
+      "home": "https://www.fox32chicago.com",
+      "feed": "https://www.fox32chicago.com/rss/category/news"
+    },
+    {
+      "id": "wttw",
+      "name": "WTTW News",
+      "type": "TV",
+      "home": "https://news.wttw.com",
+      "feed": "https://news.wttw.com/rss.xml"
+    },
+    {
+      "id": "nctv17",
+      "name": "NCTV17",
+      "type": "TV",
+      "home": "https://www.nctv17.org",
+      "feed": "https://www.nctv17.org/feed/",
+      "towns": [
+        "Naperville"
+      ]
+    },
+    {
+      "id": "wgn-radio",
+      "name": "WGN Radio",
+      "type": "Radio",
+      "home": "https://wgnradio.com",
+      "feed": "https://wgnradio.com/feed/"
+    },
+    {
+      "id": "sun-times",
+      "name": "Chicago Sun-Times",
+      "type": "Newspaper",
+      "home": "https://chicago.suntimes.com",
+      "feed": "https://chicago.suntimes.com/rss/index.xml"
+    },
+    {
+      "id": "evanston-roundtable",
+      "name": "Evanston RoundTable",
+      "type": "Newspaper",
+      "home": "https://evanstonroundtable.com",
+      "feed": "https://evanstonroundtable.com/feed/",
+      "towns": [
+        "Evanston"
+      ]
+    },
+    {
+      "id": "record-north-shore",
+      "name": "The Record North Shore",
+      "type": "Newspaper",
+      "home": "https://www.therecordnorthshore.org",
+      "feed": "https://www.therecordnorthshore.org/feed/",
+      "region": "north-shore"
+    },
+    {
+      "id": "wednesday-journal",
+      "name": "Wednesday Journal",
+      "type": "Newspaper",
+      "home": "https://www.oakpark.com",
+      "feed": "https://www.oakpark.com/feed/",
+      "towns": [
+        "Oak Park"
+      ]
+    },
+    {
+      "id": "forest-park-review",
+      "name": "Forest Park Review",
+      "type": "Newspaper",
+      "home": "https://www.forestparkreview.com",
+      "feed": "https://www.forestparkreview.com/feed/",
+      "towns": [
+        "Forest Park"
+      ]
+    },
+    {
+      "id": "rb-landmark",
+      "name": "Riverside-Brookfield Landmark",
+      "type": "Newspaper",
+      "home": "https://www.rblandmark.com",
+      "feed": "https://www.rblandmark.com/feed/",
+      "towns": [
+        "Riverside",
+        "Brookfield",
+        "North Riverside"
+      ]
+    },
+    {
+      "id": "journal-topics",
+      "name": "Journal & Topics",
+      "type": "Newspaper",
+      "home": "https://www.journal-topics.com",
+      "feed": "https://www.journal-topics.com/feed/",
+      "region": "northwest"
+    },
+    {
+      "id": "chronicle-media",
+      "name": "Chronicle Media",
+      "type": "Newspaper",
+      "home": "https://chronicleillinois.com",
+      "feed": "https://chronicleillinois.com/feed/"
+    },
+    {
+      "id": "positively-naperville",
+      "name": "Positively Naperville",
+      "type": "Newspaper",
+      "home": "https://www.positivelynaperville.com",
+      "feed": "https://www.positivelynaperville.com/feed/",
+      "towns": [
+        "Naperville"
+      ]
+    },
+    {
+      "id": "lake-mchenry-scanner",
+      "name": "Lake & McHenry County Scanner",
+      "type": "Hyperlocal",
+      "home": "https://www.lakemchenryscanner.com",
+      "feed": "https://www.lakemchenryscanner.com/feed/",
+      "enabled": false,
+      "_why": "Almost all crime and police news."
+    },
+    {
+      "id": "whatnow",
+      "name": "What Now Chicago",
+      "type": "Openings",
+      "home": "https://whatnow.com/chicago/",
+      "feed": "https://whatnow.com/chicago/feed/"
+    },
+    {
+      "id": "suburban-chicagoland",
+      "name": "Suburban Chicagoland",
+      "type": "Openings",
+      "home": "https://suburbanchicagoland.com",
+      "feed": "https://suburbanchicagoland.com/feed/"
+    },
+    {
+      "id": "eater-chicago",
+      "name": "Eater Chicago",
+      "type": "Openings",
+      "home": "https://chicago.eater.com",
+      "feed": "https://chicago.eater.com/rss/index.xml"
+    },
+    {
+      "id": "chicago-yimby",
+      "name": "Chicago YIMBY",
+      "type": "Development",
+      "home": "https://chicagoyimby.com",
+      "feed": "https://chicagoyimby.com/feed"
+    },
+    {
+      "id": "rejournals",
+      "name": "REjournals",
+      "type": "Development",
+      "home": "https://rejournals.com",
+      "feed": "https://rejournals.com/feed/"
+    },
+    {
+      "id": "patch",
+      "name": "Patch",
+      "type": "Hyperlocal",
+      "home": "https://patch.com/illinois",
+      "patch": {
+        "algonquin": [
+          "Algonquin"
+        ],
+        "arlingtonheights": [
+          "Arlington Heights"
+        ],
+        "aurora": [
+          "Aurora"
+        ],
+        "batavia": [
+          "Batavia"
+        ],
+        "bolingbrook": [
+          "Bolingbrook"
+        ],
+        "buffalogrove": [
+          "Buffalo Grove"
+        ],
+        "burrridge": [
+          "Burr Ridge"
+        ],
+        "chicagoheights": [
+          "Chicago Heights"
+        ],
+        "crystallake": [
+          "Crystal Lake"
+        ],
+        "deerfield": [
+          "Deerfield"
+        ],
+        "desplaines": [
+          "Des Plaines"
+        ],
+        "downersgrove": [
+          "Downers Grove"
+        ],
+        "elgin": [
+          "Elgin"
+        ],
+        "elmhurst": [
+          "Elmhurst"
+        ],
+        "evanston": [
+          "Evanston"
+        ],
+        "evergreenpark": [
+          "Evergreen Park"
+        ],
+        "forestpark": [
+          "Forest Park"
+        ],
+        "frankfort": [
+          "Frankfort"
+        ],
+        "geneva": [
+          "Geneva"
+        ],
+        "glenellyn": [
+          "Glen Ellyn"
+        ],
+        "glenview": [
+          "Glenview"
+        ],
+        "grayslake": [
+          "Grayslake"
+        ],
+        "highlandpark": [
+          "Highland Park"
+        ],
+        "hinsdale": [
+          "Hinsdale"
+        ],
+        "huntley": [
+          "Huntley"
+        ],
+        "joliet": [
+          "Joliet"
+        ],
+        "lagrange": [
+          "La Grange"
+        ],
+        "lakeforest": [
+          "Lake Forest"
+        ],
+        "lakezurich": [
+          "Lake Zurich"
+        ],
+        "lemont": [
+          "Lemont"
+        ],
+        "libertyville": [
+          "Libertyville"
+        ],
+        "lisle": [
+          "Lisle"
+        ],
+        "manhattan": [
+          "Manhattan"
+        ],
+        "mokena": [
+          "Mokena"
+        ],
+        "naperville": [
+          "Naperville"
+        ],
+        "newlenox": [
+          "New Lenox"
+        ],
+        "niles": [
+          "Niles"
+        ],
+        "northbrook": [
+          "Northbrook"
+        ],
+        "oakforest": [
+          "Oak Forest"
+        ],
+        "oaklawn": [
+          "Oak Lawn"
+        ],
+        "oakpark": [
+          "Oak Park"
+        ],
+        "orlandpark": [
+          "Orland Park"
+        ],
+        "oswego": [
+          "Oswego"
+        ],
+        "palatine": [
+          "Palatine"
+        ],
+        "palos": [
+          "Palos Heights",
+          "Palos Park",
+          "Palos Hills"
+        ],
+        "parkridge": [
+          "Park Ridge"
+        ],
+        "plainfield": [
+          "Plainfield"
+        ],
+        "romeoville": [
+          "Romeoville"
+        ],
+        "skokie": [
+          "Skokie"
+        ],
+        "tinleypark": [
+          "Tinley Park"
+        ],
+        "vernonhills": [
+          "Vernon Hills"
+        ],
+        "westernsprings": [
+          "Western Springs"
+        ],
+        "wheaton": [
+          "Wheaton"
+        ],
+        "wilmette": [
+          "Wilmette"
+        ],
+        "winnetka": [
+          "Winnetka"
+        ],
+        "woodridge": [
+          "Woodridge"
+        ],
+        "yorkville": [
+          "Yorkville"
+        ]
+      }
+    }
   ]
 }

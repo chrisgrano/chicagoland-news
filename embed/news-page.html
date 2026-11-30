@@ -62,8 +62,8 @@
 .shn-chip:hover{border-color:#41B6E6;background:#fff;box-shadow:0 6px 16px -8px rgba(28,127,174,.5)}
 .shn-chip[aria-pressed="true"]{background:linear-gradient(135deg,#2B4470,#13233F);border-color:#13233F;color:#fff;box-shadow:0 10px 22px -12px rgba(19,35,63,.7)}
 .shn-chip small{font-size:12px;font-weight:600;opacity:.6;margin-left:4px}
-.shn-tools{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
-@media(max-width:880px){.shn-tools{grid-template-columns:1fr 1fr}.shn-search,.shn-tools>.shn-field:last-child{grid-column:1/-1}}
+.shn-tools{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media(max-width:1000px){.shn-tools{grid-template-columns:1fr 1fr}.shn-search{grid-column:1/-1}}
 .shn-field{position:relative}
 .shn-field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:#6B7B8E}
 .shn-in{width:100%;height:46px;border-radius:14px!important;border:1px solid #D9E2EA;background:#fff;padding:0 14px;font-size:15px;color:#13233F;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
@@ -104,17 +104,14 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
 .shn-grp-l a{text-decoration:none!important;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #D9E2EA;color:#13233F!important;font-size:14px;font-weight:600;transition:all .2s}
 .shn-grp-l a:hover{border-color:#41B6E6;box-shadow:0 6px 16px -8px rgba(28,127,174,.5)}
 .shn-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-
-<section class="s-sec s-dark" style="background:radial-gradient(1200px 600px at 85% -10%,#1C4F7A 0%,rgba(28,79,122,0) 60%),linear-gradient(180deg,#0C1830,#0F1F3D);">
+</style><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&#x26;family=Inter:wght@400;500;600;700&#x26;display=swap" rel="stylesheet" />
+<section class="s-sec s-dark sh-hdr-gap" style="background:radial-gradient(1200px 600px at 85% -10%,#1C4F7A 0%,rgba(28,79,122,0) 60%),linear-gradient(180deg,#0C1830,#0F1F3D);">
   <div class="s-grid"></div>
   <div class="s-glow" style="width:480px;height:480px;right:-120px;top:-160px;background:rgba(65,182,230,.35)"></div>
   <div class="s-glow" style="width:380px;height:380px;left:-140px;bottom:-200px;background:rgba(200,16,46,.26)"></div>
   <div class="s-wrap s-hero s-sub" style="align-items:start">
     <div style="max-width:760px">
-      <h1 style="margin:0 0 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spacing:-.04em;color:#fff">What's new <span class="s-gradw">around the suburbs</span></h1>
-      <div class="shn-stat s-glass" id="shn-stat" style="background:rgba(255,255,255,.07)"><span class="shn-dot"></span>Gathering today's local stories…</div>
+      <h1 style="margin:0 0 20px;font-family:&#x27;Bricolage Grotesque&#x27;,sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spacing:-.04em;color:#fff">News from all across <span class="s-gradw">the Chicago Suburbs</span></h1>
     </div>
     <div class="shnw" style="padding:6px">
       <div class="shnc" id="shn-top" aria-label="Top stories">
@@ -125,32 +122,42 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
     </div>
   </div>
 </section>
-
 <section class="s-sec" style="background:#fff;overflow:visible">
   <div class="shn" id="shn">
-    <p class="s-eye">Local news</p>
-    <h2 class="s-h2">News from your <span class="s-grad">corner of Chicagoland</span></h2>
-    <p class="s-p" style="max-width:680px">Stories from towns across the suburbs, sorted by region, so you can keep up with what's changing close to home.</p>
-
-    <div class="shn-chips" id="shn-regions" role="group" aria-label="Region"></div>
-
-    <div class="shn-tools">
-      <label class="shn-field shn-search"><span class="shn-sr">Search stories</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input class="shn-in" id="shn-q" type="search" placeholder="Search a town, school or topic" autocomplete="off">
-      </label>
-      <label class="shn-field"><span class="shn-sr">Town</span><select class="shn-in" id="shn-town"></select></label>
-      <label class="shn-field"><span class="shn-sr">Topic</span><select class="shn-in" id="shn-topic"></select></label>
-      <label class="shn-field"><span class="shn-sr">Source type</span><select class="shn-in" id="shn-type"></select></label>
+    <div class="shnf-stick">
+      <div class="shnf-bar">
+        <div class="shnf-left">
+          <h2 class="shnf-title">Local News</h2><button type="button" id="shnf-btn" class="shnf-btn" aria-expanded="false" aria-controls="shnf-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"></path>
+            </svg>Filters <span id="shnf-n" class="shnf-n" hidden>0</span></button><span id="shnf-sum" class="shnf-sum">All regions</span>
+        </div>
+        <div class="shnf-right">
+          <div class="shn-stat s-glass" id="shn-stat"><span class="shn-dot"></span>Gathering today's local stories…</div>
+        </div>
+      </div>
+      <div id="shnf-panel" class="shnf-panel" hidden>
+        <div class="shn-chips" id="shn-regions" role="group" aria-label="Region"></div>
+        <div class="shn-tools">
+          <label class="shn-field shn-search"><span class="shn-sr">Search stories</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+<input class="shn-in" id="shn-q" type="search" placeholder="Search a town, school or topic" autocomplete="off" />
+</label><label class="shn-field"><span class="shn-sr">Town</span><select class="shn-in" id="shn-town"></select></label>
+          <label class="shn-field"><span class="shn-sr">Topic</span><select class="shn-in" id="shn-topic"></select></label>
+          <label class="shn-field"><span class="shn-sr">Source type</span><select class="shn-in" id="shn-type"></select></label>
+          <label class="shn-field"><span class="shn-sr">Sort</span><select class="shn-in" id="shn-sort"><option value="">Top stories</option><option value="new">Newest first</option></select></label>
+        </div><button type="button" id="shnf-done" class="shnf-done">Show stories</button>
+      </div>
     </div>
-
     <div class="shn-bar"><span id="shn-count" aria-live="polite"></span><button type="button" class="shn-clear" id="shn-clear" hidden>Clear filters</button></div>
-
     <div class="shn-cards" id="shn-cards">
-      <div class="shn-skel"></div><div class="shn-skel"></div><div class="shn-skel"></div>
+      <div class="shn-skel"></div>
+      <div class="shn-skel"></div>
+      <div class="shn-skel"></div>
     </div>
     <div class="shn-more"><button type="button" class="s-btn s-navy" id="shn-more" hidden>Show more stories <span aria-hidden="true">↓</span></button></div>
-
     <div class="shn-srcs">
       <div>
         <p class="s-eye">Our sources</p>
@@ -161,17 +168,35 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
     </div>
   </div>
 </section>
-
+<style data-tight="">@media(min-width:881px){.s-hero.s-sub{padding-top:44px!important;padding-bottom:48px!important;align-items:center!important}.s-hero h1{font-size:54px!important;line-height:1.02!important;margin-bottom:18px!important}.shnw .shnc-feat .shn-img{height:118px!important}.shnw .shnc>*:nth-child(n+3){display:none!important}}</style>
+<style data-shnf="">.md-custom-code.html-code .mg-container{overflow:visible!important}
+.shnf-stick{position:sticky;top:0;z-index:40;background:#fff;margin:0 -24px 18px;padding:0 24px;box-shadow:0 1px 0 #e6ebf2,0 10px 24px -20px rgba(19,35,63,.35)}
+.shnf-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
+.shnf-left{display:flex;align-items:center;gap:14px;min-width:0;flex-wrap:wrap}
+.shnf-title{margin:0;font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;color:#13233f;line-height:1.1}
+.shnf-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #d6dee8;background:#fff;color:#13233f;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.shnf-btn:hover,.shnf-btn.on{border-color:#1C7FAE;background:#eef6fb}
+.shnf-btn svg{width:16px;height:16px}
+.shnf-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#C8102E;color:#fff;font:700 11px/20px Inter,sans-serif;text-align:center}
+.shnf-sum{font:500 14px Inter,system-ui,sans-serif;color:#5b6477;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.shnf-right #shn-stat{background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;display:inline-flex!important;align-items:center;gap:8px;color:#5b6477;font:500 13px Inter,system-ui,sans-serif}
+.shnf-right #shn-stat > span:not(.shn-dot):not(:last-child){display:none!important}
+.shnf-panel{padding:4px 0 16px;max-height:calc(100vh - 220px);overflow:auto}
+.shnf-panel[hidden]{display:none!important}
+.shnf-panel .shn-chips{margin-top:0!important}
+.shnf-done{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:0;background:#13233f;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+@media(max-width:700px){.shnf-stick{margin:0 -16px 14px;padding:0 16px}.shnf-title{font-size:21px}.shnf-sum{display:none}.shnf-bar{padding:10px 0}}</style>
+<style data-herotight="">@media(min-width:881px){.shnw{max-width:440px;margin-left:auto}.shnw .shnc-feat .shn-img{height:110px!important}.shnw .shnc>*:nth-child(n+2){display:none!important}}@media(min-width:881px){section.sh-hdr-gap .s-wrap.s-hero,section.sh-hdr-gap .s-hero.s-sub{padding-top:32px!important;padding-bottom:40px!important;align-items:center!important}}@media(max-width:880px){section.sh-hdr-gap .s-wrap.s-hero,section.sh-hdr-gap .s-hero.s-sub{padding-top:20px!important;padding-bottom:24px!important}}@media(max-width:880px){section.sh-hdr-gap .s-wrap > :nth-child(2){display:none!important}}</style>
 <script>
 (function () {
   var FEED_URL = 'https://chrisgrano.github.io/chicagoland-news/news.json';
   var PAGE = 12;
-  var TOPICS = ['Openings & closings', 'Schools', 'Development', 'Government', 'Public safety', 'Things to do', 'Business', 'Sports', 'Local news'];
-  var TYPES = { 'TV': 'TV stations', 'Newspaper': 'Newspapers', 'Hyperlocal': 'Hyperlocal sites', 'Radio': 'Radio' };
+  var TOPICS = ['Openings & closings', 'Development', 'Business', 'Things to do', 'Schools', 'Government', 'Sports', 'Public safety', 'Local news'];
+  var TYPES = { 'Openings': 'Openings & food', 'Development': 'Development & real estate', 'Newspaper': 'Newspapers', 'Hyperlocal': 'Hyperlocal sites', 'TV': 'TV stations', 'Radio': 'Radio' };
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null, regionName = {}, sourceById = {}, shown = PAGE;
-  var state = { region: '', town: '', topic: '', type: '', q: '' };
+  var state = { region: '', town: '', topic: '', type: '', q: '', sort: '' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ago(iso) {
@@ -198,7 +223,7 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
   // ---- URL hash keeps filters shareable, e.g. /news#town=Naperville ----
   function readHash() {
     var h = new URLSearchParams(location.hash.slice(1));
-    ['region', 'town', 'topic', 'type', 'q'].forEach(function (k) { state[k] = h.get(k) || ''; });
+    ['region', 'town', 'topic', 'type', 'q', 'sort'].forEach(function (k) { state[k] = h.get(k) || ''; });
   }
   function writeHash() {
     var h = new URLSearchParams();
@@ -250,7 +275,8 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
   }
 
   function renderCards() {
-    var list = data.items.filter(function (it) { return matches(it); });
+    var key = state.sort === 'new' ? '_new' : '_top';
+    var list = data.items.filter(function (it) { return matches(it); }).sort(function (a, b) { return b[key] - a[key]; });
     var where = state.town || (state.region ? regionName[state.region] : 'the suburbs');
     $('shn-count').innerHTML = list.length
       ? 'Showing <b>' + Math.min(shown, list.length) + '</b> of <b>' + list.length + '</b> stories from ' + esc(where)
@@ -277,8 +303,9 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
   function renderTop() {
     // Prefer recent stories with photos, one per town, for the hero.
     var seen = {}, top = [];
-    for (var i = 0; i < data.items.length && top.length < 3; i++) {
-      var it = data.items[i], keys = it.towns.length ? it.towns : it.r;
+    var ranked = data.items.slice().sort(function (a, b) { return b._top - a._top; });
+    for (var i = 0; i < ranked.length && top.length < 3; i++) {
+      var it = ranked[i], keys = it.towns.length ? it.towns : it.r;
       if (!it.img || it.topic === 'Sports' || keys.some(function (k) { return seen[k]; })) continue;
       keys.forEach(function (k) { seen[k] = 1; }); top.push(it);
     }
@@ -321,14 +348,15 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
     });
     $('shn-topic').addEventListener('change', function () { state.topic = this.value; shown = PAGE; render(); });
     $('shn-type').addEventListener('change', function () { state.type = this.value; shown = PAGE; render(); });
+    $('shn-sort').addEventListener('change', function () { state.sort = this.value; shown = PAGE; render(); });
     var t; $('shn-q').addEventListener('input', function () {
       var v = this.value; clearTimeout(t);
       t = setTimeout(function () { state.q = v.trim(); shown = PAGE; render(); }, 180);
     });
     $('shn-more').addEventListener('click', function () { shown += PAGE; renderCards(); });
     $('shn-clear').addEventListener('click', function () {
-      state = { region: '', town: '', topic: '', type: '', q: '' }; $('shn-q').value = '';
-      $('shn-topic').value = ''; $('shn-type').value = ''; shown = PAGE; render();
+      state = { region: '', town: '', topic: '', type: '', q: '', sort: '' }; $('shn-q').value = '';
+      $('shn-topic').value = ''; $('shn-type').value = ''; $('shn-sort').value = ''; shown = PAGE; render();
     });
     window.addEventListener('hashchange', function () { readHash(); syncInputs(); shown = PAGE; render(); });
   }
@@ -336,7 +364,7 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
     for (var i = 0; i < data.regions.length; i++) if (data.regions[i].towns.indexOf(t) > -1) return data.regions[i].id;
     return '';
   }
-  function syncInputs() { $('shn-q').value = state.q; $('shn-topic').value = state.topic; $('shn-type').value = state.type; }
+  function syncInputs() { $('shn-q').value = state.q; $('shn-topic').value = state.topic; $('shn-type').value = state.type; $('shn-sort').value = state.sort; }
 
   function fail() {
     $('shn-stat').innerHTML = '<span class="shn-dot" style="background:#E8274A;box-shadow:0 0 0 4px rgba(232,39,74,.22)"></span>Stories are taking a break. Check back soon.';
@@ -350,13 +378,15 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
     data = json;
     data.regions.forEach(function (r) { regionName[r.id] = r.name; });
     data.sources.forEach(function (s) { sourceById[s.id] = s; });
+    var boost = data.boost || {};
+    data.items.forEach(function (it) { it._new = Date.parse(it.d); it._top = it._new + (boost[it.topic] || 0) * 3600000; });
     $('shn-topic').innerHTML = '<option value="">All topics</option>' + TOPICS.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('');
     $('shn-type').innerHTML = '<option value="">All sources</option>' + Object.keys(TYPES).map(function (t) { return '<option value="' + t + '">' + TYPES[t] + '</option>'; }).join('');
     readHash(); syncInputs(); wire();
     renderTop(); renderSources(); render();
   }
 
-  var cacheKey = 'shn-feed-v1';
+  var cacheKey = 'shn-feed-v2';
   try {
     var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
     if (cached && Date.now() - cached.at < 10 * 60000) { start(cached.json); return; }
@@ -370,3 +400,14 @@ select.shn-in{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg
     .catch(fail);
 })();
 </script>
+<script data-hdrgap="">(function(){function fix(){var s=document.querySelector("section.sh-hdr-gap"),h=document.querySelector(".header-container");if(!s||!h||window.scrollY>5)return;s.style.paddingTop="";var base=parseFloat(getComputedStyle(s).paddingTop)||0;var need=Math.round(h.getBoundingClientRect().bottom-s.getBoundingClientRect().top);if(need>0)s.style.paddingTop=(base+need+0)+"px";}fix();window.addEventListener("load",fix);window.addEventListener("resize",fix);setTimeout(fix,600);setTimeout(fix,2000);})();</script>
+<script data-shnf="">(function(){var p=document.getElementById("shnf-panel"),b=document.getElementById("shnf-btn"),st=document.querySelector(".shnf-stick");if(!p||!b||b.dataset.ok)return;b.dataset.ok="1";
+function hdr(){var h=document.querySelector(".header-container");if(!h)return 0;return getComputedStyle(h).position==="fixed"?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;}
+function setTop(){if(window.scrollY<5)st.style.top=hdr()+"px";}
+function open(v){p.hidden=!v;b.setAttribute("aria-expanded",v?"true":"false");b.classList.toggle("on",v);}
+b.addEventListener("click",function(){open(p.hidden);});
+document.getElementById("shnf-done").addEventListener("click",function(){open(false);var y=st.getBoundingClientRect().top+window.scrollY-hdr();if(st.getBoundingClientRect().top<hdr()+2)window.scrollTo({top:y-1,behavior:"smooth"});});
+function val(id,def){var e=document.getElementById(id);return e&&e.value&&e.selectedIndex>0?e.options[e.selectedIndex].text.replace(/\s*\(\d+\)$/,""):(e&&e.tagName==="INPUT"&&e.value?"“"+e.value+"”":def);}
+function sum(){var parts=[],n=0;var a=document.querySelector('#shn-regions .shn-chip[aria-pressed="true"]');var reg=a?a.childNodes[0].textContent.trim():"All regions";if(reg!=="All regions")n++;parts.push(reg);["shn-town","shn-topic","shn-type"].forEach(function(id){var v=val(id,"");if(v){parts.push(v);n++;}});var q=document.getElementById("shn-q");if(q&&q.value){parts.push("“"+q.value+"”");n++;}var so=document.getElementById("shn-sort");if(so&&so.value==="new")parts.push("Newest first");document.getElementById("shnf-sum").textContent=parts.join(" · ");var c=document.getElementById("shnf-n");c.textContent=n;c.hidden=!n;}
+var root=document.getElementById("shn");root.addEventListener("click",function(){setTimeout(sum,30);});root.addEventListener("change",function(){setTimeout(sum,30);});root.addEventListener("input",function(){setTimeout(sum,30);});
+setTop();window.addEventListener("resize",setTop);window.addEventListener("load",function(){setTop();sum();});setTimeout(function(){setTop();sum();},800);setTimeout(sum,2500);})();</script>

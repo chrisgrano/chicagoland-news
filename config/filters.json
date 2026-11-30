@@ -1,0 +1,12 @@
+{
+  "_note": "What to leave out of the feed and what to rank higher. hideCrime drops arrests, charges, shootings, thefts, scams and court cases. hideTragedy drops fatal crashes, deaths and similar. blockWords drops any story whose headline or preview contains one of these words or phrases (case doesn't matter). boostHours moves a topic up the page as if it were that many hours newer, so a week-old restaurant opening still sits above this morning's school board recap.",
+  "hideCrime": true,
+  "hideTragedy": true,
+  "blockWords": [],
+  "boostHours": {
+    "Openings & closings": 168,
+    "Development": 120,
+    "Business": 48,
+    "Things to do": 24
+  }
+}

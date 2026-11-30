@@ -9,7 +9,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import Parser from 'rss-parser';
-import { buildMatcher, topicOf } from './match.mjs';
+import { buildMatcher, topicOf, isCrime, isTragedy, isNotAStory, DEFAULT_BOOST } from './match.mjs';
 
 const MAX_AGE_DAYS = 14;
 const MAX_ITEMS = 2500;
@@ -18,6 +18,8 @@ const UA = 'SweetHomeChicagolandNews/1.0 (+https://www.sweethomechicagoland.com/
 
 const root = new URL('..', import.meta.url);
 const regions = JSON.parse(await readFile(new URL('config/regions.json', root)));
+const filters = { hideCrime: true, hideTragedy: true, blockWords: [], boostHours: DEFAULT_BOOST,
+  ...JSON.parse(await readFile(new URL('config/filters.json', root)).catch(() => '{}')) };
 const { sources } = JSON.parse(await readFile(new URL('config/sources.json', root)));
 const { findTowns, regionOf } = buildMatcher(regions);
 
@@ -150,7 +152,10 @@ for (const { f, items, error } of results) {
       img: imageOf(it),
       towns,
       r: regionIds,
-      topic: topicOf(`${title}. ${summary}`),
+      topic: '',
+      fresh: true,
+      pinned: f.towns.length ? 1 : 0,
+      mentioned,
     });
     st.kept++;
   }
@@ -163,12 +168,29 @@ if (process.env.PREVIOUS_URL) {
     const res = await fetch(process.env.PREVIOUS_URL, { headers: { 'User-Agent': UA } });
     if (res.ok) {
       const prev = await res.json();
-      const known = new Set(sources.map((s) => s.id));
+      const known = new Set(sources.filter((s) => s.enabled !== false).map((s) => s.id));
       const kept = (prev.items || []).filter((p) => known.has(p.s) && Date.parse(p.d) >= oldest);
       stories.push(...kept);
       console.log(`Carried over ${kept.length} stories from the last run.`);
     }
   } catch (err) { console.warn(`! Could not read previous news.json: ${err.message}`); }
+}
+
+// ---- filter and re-tag (also applies to stories carried over from last run) --
+
+const blocked = (filters.blockWords || []).map((w) => w.toLowerCase()).filter(Boolean);
+const dropped = { crime: 0, tragedy: 0, blockWords: 0, digest: 0 };
+for (let i = stories.length - 1; i >= 0; i--) {
+  const s = stories[i];
+  const text = `${s.t}. ${s.x}`;
+  let why = null;
+  if (isNotAStory(s.t)) why = 'digest';
+  else if (filters.hideCrime && isCrime(text)) why = 'crime';
+  else if (filters.hideTragedy && isTragedy(text)) why = 'tragedy';
+  else if (blocked.some((w) => text.toLowerCase().includes(w))) why = 'blockWords';
+  if (why) { dropped[why]++; if (status[s.s] && s.fresh) status[s.s].kept--; stories.splice(i, 1); continue; }
+  s.topic = topicOf(s.t, s.x);
+  delete s.fresh;
 }
 
 stories.sort((a, b) => b.d.localeCompare(a.d));
@@ -182,11 +204,24 @@ for (const s of stories) {
     dup.towns = [...new Set([...dup.towns, ...s.towns])];
     dup.r = [...new Set([...dup.r, ...s.r])];
     dup.img ||= s.img;
+    dup.pinned = (dup.pinned || 0) + (s.pinned || 0);
     continue;
   }
   byUrl.set(s.u, s);
   byTitle.set(titleKey(s.t), s);
   items.push(s);
+}
+// A post that shows up in many towns' Patch feeds is a statewide roundup,
+// not local news: keep it only for towns it actually names.
+for (let i = items.length - 1; i >= 0; i--) {
+  const s = items[i];
+  if ((s.pinned || 0) >= 4 || s.towns.length > 8) {
+    s.towns = s.mentioned || findTowns(`${s.t}. ${s.x}`);
+    s.r = [...new Set(s.towns.map(regionOf).filter(Boolean))];
+    if (!s.r.length) { items.splice(i, 1); continue; }
+  }
+  delete s.pinned;
+  delete s.mentioned;
 }
 for (const s of items) s.id = createHash('sha1').update(s.u).digest('hex').slice(0, 12);
 items.splice(MAX_ITEMS);
@@ -195,6 +230,7 @@ items.splice(MAX_ITEMS);
 
 const out = {
   generated: new Date().toISOString(),
+  boost: filters.boostHours || {},
   regions: regions.regions.map(({ id, name, towns }) => ({ id, name, towns })),
   sources: sources.filter((s) => s.enabled !== false).map(({ id, name, type, home }) => ({
     id, name, type, home, stories: items.filter((i) => i.s === id).length,
@@ -205,7 +241,7 @@ await mkdir(new URL('public/', root), { recursive: true });
 await writeFile(new URL('public/news.json', root), JSON.stringify(out));
 await writeFile(new URL('public/index.html', root), '<!doctype html><meta charset="utf-8"><title>Chicagoland news feed</title><p>This site serves <a href="news.json">news.json</a> for sweethomechicagoland.com/news.</p>\n');
 
-console.log(`\n${items.length} stories written to public/news.json\n`);
+console.log(`\n${items.length} stories written to public/news.json (left out: ${dropped.crime} crime, ${dropped.tragedy} tragedy, ${dropped.blockWords} blocked words, ${dropped.digest} digests)\n`);
 for (const s of sources) {
   const st = status[s.id];
   if (st) console.log(`${s.name.padEnd(32)} feeds ${String(st.feeds).padStart(2)}  failed ${st.failed}  fetched ${String(st.fetched).padStart(4)}  kept ${st.kept}`);
