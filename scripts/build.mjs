@@ -109,7 +109,14 @@ const status = {};
 async function fetchFeed(f) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const feed = await parser.parseURL(f.url);
+      // Fetch with a hard deadline: some sites trickle bytes to cloud
+      // servers forever, which a plain idle timeout never catches.
+      const res = await fetch(f.url, {
+        headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8' },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const feed = await parser.parseString(await res.text());
       return { f, items: feed.items || [] };
     } catch (err) {
       if (attempt === 2) { console.warn(`! ${f.source.name} ${f.url}: ${err.message}`); return { f, items: [], error: err.message }; }
@@ -165,7 +172,7 @@ for (const { f, items, error } of results) {
 
 if (process.env.PREVIOUS_URL) {
   try {
-    const res = await fetch(process.env.PREVIOUS_URL, { headers: { 'User-Agent': UA } });
+    const res = await fetch(process.env.PREVIOUS_URL, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
     if (res.ok) {
       const prev = await res.json();
       const known = new Set(sources.filter((s) => s.enabled !== false).map((s) => s.id));
