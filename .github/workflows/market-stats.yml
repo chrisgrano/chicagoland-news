@@ -1,0 +1,43 @@
+name: Update market stats (Redfin)
+
+# Redfin refreshes its data monthly (usually mid-month). Checking weekly means
+# the site picks up each new month within a few days. The file is only
+# committed when the numbers actually change.
+on:
+  schedule:
+    - cron: '41 11 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['market/**', '.github/workflows/market-stats.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pull Redfin city data for Illinois
+        run: python market/redfin.py
+      - name: Commit if changed
+        run: |
+          git add data/market-stats.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update Redfin market stats"
+            git pull --rebase
+            git push
+          fi
