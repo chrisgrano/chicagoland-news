@@ -28,10 +28,16 @@ jobs:
         with:
           python-version: '3.12'
       - name: Pull Redfin city data for Illinois
+        id: pull
+        continue-on-error: true
         run: python market/redfin.py
       - name: Commit if changed
         run: |
-          git add data/market-stats.json
+          # On success keep only the data; on failure save a short debug note
+          if [ "${{ steps.pull.outcome }}" = "success" ]; then
+            git rm -q --ignore-unmatch data/market-stats-debug.txt
+          fi
+          git add data/
           if git diff --cached --quiet; then
             echo "No change"
           else
@@ -41,3 +47,6 @@ jobs:
             git pull --rebase
             git push
           fi
+      - name: Fail if the Redfin pull failed
+        if: steps.pull.outcome != 'success'
+        run: exit 1

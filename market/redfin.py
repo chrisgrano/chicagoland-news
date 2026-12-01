@@ -27,17 +27,28 @@ def num(v):
 
 def rows(stream):
     text = io.TextIOWrapper(gzip.GzipFile(fileobj=stream), encoding="utf-8", newline="")
+    csv.field_size_limit(10**8)
     reader = csv.reader(text, delimiter="\t")
     head = [h.strip().strip('"').upper() for h in next(reader)]
+    log("Columns: %s" % head)
     ix = {h: i for i, h in enumerate(head)}
     need = ["PERIOD_BEGIN", "PERIOD_END", "STATE_CODE", "PROPERTY_TYPE", "MEDIAN_SALE_PRICE", "MEDIAN_DOM"]
     missing = [n for n in need if n not in ix]
     if missing:
         sys.exit("Redfin file is missing columns: %s" % missing)
     city_col = ix.get("CITY", ix.get("REGION"))
+    seen = 0
+    states, ptypes = {}, {}
     for r in reader:
+        seen += 1
         if len(r) < len(head):
             continue
+        sc = r[ix["STATE_CODE"]].strip().strip('"')
+        if len(states) < 80:
+            states[sc] = states.get(sc, 0) + 1
+        if sc == "IL":
+            pt = r[ix["PROPERTY_TYPE"]].strip().strip('"')
+            ptypes[pt] = ptypes.get(pt, 0) + 1
         g = lambda k: r[ix[k]].strip().strip('"') if k in ix else ""
         if g("STATE_CODE") != "IL" or g("PROPERTY_TYPE") != "All Residential":
             continue
@@ -45,10 +56,28 @@ def rows(stream):
             continue
         city = r[city_col].strip().strip('"').split(",")[0].strip()
         yield city, g
+    log("Rows read: %d; IL property types: %s" % (seen, ptypes))
+
+
+DEBUG = {"lines": []}
+
+
+def log(msg):
+    print(msg, flush=True)
+    DEBUG["lines"].append(str(msg))
+
+
+def open_source(src):
+    if src:
+        return open(src, "rb")
+    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (market-stats; chrisgrano.com)"})
+    resp = urllib.request.urlopen(req, timeout=900)
+    log("HTTP %s, %s bytes" % (resp.status, resp.headers.get("Content-Length")))
+    return resp
 
 
 def main(src=None):
-    stream = open(src, "rb") if src else urllib.request.urlopen(URL, timeout=600)
+    stream = open_source(src)
     best = {}
     for city, g in rows(stream):
         end = g("PERIOD_END")
@@ -66,6 +95,7 @@ def main(src=None):
             "period_begin": g("PERIOD_BEGIN"),
             "period_end": end,
         }
+    log("Illinois towns kept: %d" % len(best))
     if len(best) < 50:
         sys.exit("Only %d Illinois towns found; not overwriting the data file." % len(best))
     out = {
@@ -81,4 +111,12 @@ def main(src=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    import os, traceback
+    try:
+        main(sys.argv[1] if len(sys.argv) > 1 else None)
+    except BaseException as e:
+        DEBUG["lines"].append(traceback.format_exc())
+        os.makedirs("data", exist_ok=True)
+        with open("data/market-stats-debug.txt", "w") as f:
+            f.write("\n".join(DEBUG["lines"]))
+        raise
